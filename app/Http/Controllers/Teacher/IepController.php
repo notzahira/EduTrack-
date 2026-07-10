@@ -21,7 +21,8 @@ class IepController extends Controller
     {
         $validated = $request->validate([
             'student_id'          => 'required|exists:students,student_id',
-            'diagnosis'           => 'nullable|string|max:255',
+            'diagnosis'           => 'required|string|max:255',
+            'other_diagnosis'     => 'nullable|string|max:255',
             'prior_knowledge'     => 'nullable|string',
             'ability'             => 'nullable|string',
             'medical_needs'       => 'nullable|string',
@@ -41,6 +42,9 @@ class IepController extends Controller
             'review_date'         => 'required|date|after_or_equal:start_date',
         ]);
 
+        if ($validated['diagnosis'] === 'Other') {
+                $validated['diagnosis'] = $request->other_diagnosis;
+            }
         $validated['teacher_id']       = Auth::guard('teacher')->id();
         $validated['status']           = 'Active';
         $validated['focus_functional'] = $request->has('focus_functional') ? 1 : 0;
@@ -68,7 +72,8 @@ class IepController extends Controller
     public function update(Request $request, Iep $iep)
     {
         $validated = $request->validate([
-            'diagnosis'           => 'nullable|string|max:255',
+            'diagnosis'           => 'required|string|max:255',
+            'other_diagnosis'     => 'nullable|string|max:255',
             'prior_knowledge'     => 'nullable|string',
             'ability'             => 'nullable|string',
             'medical_needs'       => 'nullable|string',
@@ -89,6 +94,9 @@ class IepController extends Controller
             'status'              => 'required|in:Active,Completed',
         ]);
 
+        if ($validated['diagnosis'] === 'Other') {
+                $validated['diagnosis'] = $request->other_diagnosis;
+            }
         $validated['focus_functional'] = $request->has('focus_functional') ? 1 : 0;
         $validated['focus_academic']   = $request->has('focus_academic') ? 1 : 0;
 
