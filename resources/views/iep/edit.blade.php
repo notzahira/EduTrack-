@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Edit IEP')
-@section('page-title', 'Edit IEP — {{ $iep->student->student_name }}')
+@section('page-title') Edit IEP — {{ $iep->student->student_name }}@endsection
 
 @section('sidebar')
     <a href="{{ route('teacher.dashboard') }}"
@@ -36,9 +36,46 @@
         <div class="row g-3 mb-3">
             <div class="col-md-6">
                 <label class="form-label">Category / Diagnosis</label>
-                <input type="text" name="diagnosis" class="form-control"
-                       value="{{ old('diagnosis', $iep->diagnosis) }}">
+                @php
+                    $diagnosisList = [
+                        'Autism Spectrum Disorder',
+                        'Attention Deficit Hyperactivity Disorder (ADHD)',
+                        'Down Syndrome',
+                        'Learning Disability',
+                        'Dyslexia',
+                        'Hearing impairment',
+                        'Visual Impairment',
+                        'Physical Disability',
+                    ];
+
+                    $currentDiagnosis = old('diagnosis', $iep->diagnosis);
+                    $isOther = !in_array($currentDiagnosis, $diagnosisList);
+                @endphp
+
+                <select name="diagnosis" id="diagnosis" class="form-select" required>
+                    <option value="">-- Select Disability Type --</option>
+
+                    @foreach ( $diagnosisList as $item )
+                        <option value="{{$item}}"
+                            {{$currentDiagnosis == $item ? 'selected' : ''}}>
+                            {{$item}}
+                        </option>
+                    @endforeach
+
+                    <option value="Other"
+                        {{$isOther ? 'selected' : ''}}>
+                    </option>
+                </select>
+
+                <input type="text"
+                        id="otherDiagnosis"
+                        name="other_diagnosis"
+                        class="form-control"
+                        placeholder="Please specify..."
+                        value="{{$isOther ? $currentDiagnosis : old('other_diagnosis')}}"
+                        style="{{$isOther ? '' : 'display:none;'}}">
             </div>
+
             <div class="col-md-6">
                 <label class="form-label">Curriculum Followed</label>
                 <input type="text" name="curriculum" class="form-control"
@@ -145,4 +182,26 @@
         </div>
     </form>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded',function() {
+        const diagnosis = document.getElementById('diagnosis');
+        const otherInput = document.getElementById('otherDiagnosis');
+
+        function toggleOther(){
+            if (diagnosis.value === 'Other') {
+                otherInput.style.display = 'block';
+                otherInput.required = true;
+            } else {
+                otherInput.style.display = 'none';
+                otherInput.required = false;
+                otherInput.value = '';
+            }
+        }
+
+        toggleOther();
+
+        diagnosis.addEventListener('change', toggleOther);
+    });
+</script>
 @endsection
