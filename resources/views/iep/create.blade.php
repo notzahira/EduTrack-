@@ -49,9 +49,60 @@
         <div class="row g-3 mb-3">
             <div class="col-md-6">
                 <label class="form-label">Category / Disability Type</label>
-                <input type="text" name="diagnosis" class="form-control"
-                       placeholder="e.g. Autism, ADHD, Speech Delay"
-                       value="{{ old('diagnosis') }}">
+                <select name="diagnosis" id="diagnosis" class="form-select" required>
+                    <option value="">-- Select Disability Type --</option>
+
+                    <option value="Autism Spectrum Disorder"
+                        {{old('diagnosis') == 'Autism Spectrum Disorder' ? 'selected' : ''}}>
+                        Autism Spectrum Disorder
+                    </option>
+
+                    <option value="Attention Deficit Hyperactivity Disorder (ADHD)"
+                        {{old('diagnosis') == 'ADHD' ? 'selected' : ''}}>
+                        Attention Deficit Hyperactivity Disorder (ADHD)
+                    </option>
+
+                    <option value="Down Syndrome"
+                        {{old('diagnosis') == 'Down Syndrome' ? 'selected' : ''}}>
+                        Down Syndrome
+                    </option>
+
+                    <option value="Learning Disability"
+                        {{old('diagnosis') == 'Learning Disability' ? 'selected' : ''}}>
+                        Learning Disability
+                    </option>
+
+                    <option value="Dyslexia"
+                        {{old('diagnosis') == 'Dyslexia' ? 'selected' : ''}}>
+                        Dyslexia
+                    </option>
+
+                    <option value="Hearing impairment"
+                        {{old('diagnosis') == 'Hearing impairment' ? 'selected' : ''}}>
+                        Hearing impairment
+                    </option>
+
+                    <option value="Visual Impairment"
+                        {{old('diagnosis') == 'Visual Impairment' ? 'selected' : ''}}>
+                        Visual Impairment
+                    </option>
+
+                    <option value="Physical Disability"
+                        {{old('diagnosis') == 'Physical Disability' ? 'selected' : ''}}>
+                        Physical Disability
+                    </option>
+
+                    <option value="Other"
+                        {{old('diagnosis') == 'Other' ? 'selected' : ''}}>
+                        Other
+                    </option>
+                </select>
+                <input type="text"
+                        id="otherDiagnosis"
+                        name="other_diagnosis"
+                        class="form-control"
+                        placeholder="Please specify..."
+                        value="{{old('other_diagnosis')}}">
             </div>
             <div class="col-md-6">
                 <label class="form-label">Curriculum Followed</label>
@@ -157,4 +208,26 @@
         </div>
     </form>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded',function() {
+        const diagnosis = document.getElementById('diagnosis');
+        const otherInput = document.getElementById('otherDiagnosis');
+
+        function toggleOther(){
+            if (diagnosis.value === 'Other') {
+                otherInput.style.display = 'block';
+                otherInput.required = true;
+            } else {
+                otherInput.style.display = 'none';
+                otherInput.required = false;
+                otherInput.value = '';
+            }
+        }
+
+        toggleOther();
+
+        diagnosis.addEventListener('change', toggleOther);
+    });
+</script>
 @endsection
